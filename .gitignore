@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 effects/wheatpaste/web/assets/ai_cache/
 effects/wheatpaste/web/assets/surfaces/ai_*/
+.vercel

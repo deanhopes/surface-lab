@@ -2,6 +2,9 @@
 
 An open-source, browser-based physical wheatpaste poster studio built with pure ES modules and WebGL2 (zero bundler, zero external JS libraries). Licensed under MIT for personal or commercial use, modification, and remixing.
 
+- **Live demo:** https://surface-lab-seven.vercel.app
+- **Source:** https://github.com/deanhopes/surface-lab
+
 ## What it does
 
 - **5-layer 3D poster stack:** Stack up to 5 solid-colour sheets or upload/drag-and-drop your own artwork, reorder, hide, scale, rotate, and position each layer independently.
