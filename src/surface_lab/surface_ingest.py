@@ -1,6 +1,5 @@
 """AI-first photographic surface generation (gemini-api) and frequency-separated PBR extract."""
 
-import os
 import subprocess
 from pathlib import Path
 
@@ -117,10 +116,8 @@ def generate_ai_surface(
     aspect_ratio: str = "1:1",
     timeout_sec: int | None = 90,
 ) -> Path:
-    """Generate a photographic blank surface via gemini-api using the keychain API key."""
+    """Generate a photographic blank surface via gemini-api."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    env = os.environ.copy()
-    env.pop("GEMINI_API_KEY", None)
 
     final_prompt = prompt if prompt is not None else build_surface_prompt(prompt_params)
     cmd = [
@@ -136,7 +133,6 @@ def generate_ai_surface(
     ]
     proc = subprocess.run(
         cmd,
-        env=env,
         capture_output=True,
         text=True,
         check=False,

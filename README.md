@@ -11,7 +11,7 @@ An open-source, browser-based physical wheatpaste poster studio built with pure 
 - **Live GPU brushes:** Paint tears, heals, air blisters, wet starch paste, and tension creases directly onto 1024px WebGL2 FBO textures (`RG8`/`RGBA8`).
 - **Physical shading:** Tessellated 3D displacement mesh with ortho-to-perspective orbit, heightfield wrinkle self-shadowing, raking light gimbal, 4 lighting moods, 4 weathering presets (`Fresh`, `Settled`, `Blistered`, `Dirty`), and 3 realistic wall backdrops.
 - **Exports:** Export 4K PNG composites, layered PSDs, or recorded video clips directly from the browser.
-- **Optional Python backend:** `src/surface_lab/` provides headless PBR map extraction (Albedo, 16-bit Height, RGB X/Y Photoshop Displace `.psd`, Normal, Roughness) plus optional local `gemini-api` studio routes. On static hosting (e.g. Vercel), backend-only AI controls hide automatically.
+- **Optional Python core:** `src/surface_lab/` provides headless PBR map extraction (Albedo, 16-bit Height, RGB X/Y Photoshop Displace `.psd`, Normal, Roughness). No API keys or environment variables are needed to run or deploy the browser studio.
 
 ## Run locally
 

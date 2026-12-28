@@ -98,18 +98,6 @@ label:focus-visible {
   touch-action: none;
 }
 
-.ai-polish-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 4;
-  transform-origin: center center;
-  will-change: transform;
-}
-
 /* ── Weightless Floating Topbar ─────────────────────────────── */
 
 .topbar {
@@ -896,14 +884,7 @@ body[data-tool="crease"] .dock-brush-wrap {
   font-weight: 600;
 }
 
-.chip.is-loading {
-  border-color: var(--cream);
-  color: var(--cream);
-  animation: ai-pulse 1.1s ease-in-out infinite;
-}
-
-.tool-actions-row,
-.ai-actions-row {
+.tool-actions-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 6px;
@@ -1168,77 +1149,7 @@ input[type="range"].studio-slider::-moz-range-thumb {
   border: 2px solid #141413;
 }
 
-/* ── AI Status, Pills, Toasts & Brush Cursor ────────────────── */
-
-.ai-status {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--text-dim);
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid var(--border);
-  padding: 6px 8px;
-  border-radius: 7px;
-}
-
-.ai-polish-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ai-stage-badge {
-  position: absolute;
-  top: 64px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 25;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(20, 20, 19, 0.92);
-  border: 1px solid var(--border-hi);
-  backdrop-filter: blur(18px);
-  box-shadow: var(--shadow-float);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--cream);
-  white-space: nowrap;
-}
-
-.ai-spinner {
-  display: none;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 2px solid rgba(241, 238, 232, 0.2);
-  border-top-color: var(--cream);
-  animation: ai-spin 0.75s linear infinite;
-}
-
-.ai-stage-badge.is-busy .ai-spinner {
-  display: inline-block;
-}
-
-.ai-badge-btn,
-.ai-badge-exit {
-  border: 1px solid var(--border-hi);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--cream);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-}
-
-.ai-badge-btn:hover,
-.ai-badge-btn.is-comparing,
-.ai-badge-exit:hover {
-  background: var(--cream);
-  color: var(--cream-ink);
-}
+/* ── Recording Pill, Toasts & Brush Cursor ─────────────────── */
 
 .recording-pill {
   position: absolute;
@@ -1370,15 +1281,6 @@ body.chrome-hidden .chrome-restore-hint {
   pointer-events: none;
   transform: translate(-50%, -50%);
   z-index: 28;
-}
-
-@keyframes ai-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes ai-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
 }
 
 /* ── Narrow / Mobile Layout ─────────────────────────────────── */

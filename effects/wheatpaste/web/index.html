@@ -9,7 +9,7 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230c0c0b'/%3E%3Crect x='6' y='6' width='20' height='20' rx='2' fill='none' stroke='%23f1eee8' stroke-width='2'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23e0361c'/%3E%3C/svg%3E"
   />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 <body data-view="3d" data-tool="tear">
   <header class="topbar" id="topbar">
@@ -133,15 +133,6 @@
   <main class="workspace" id="workspace">
     <section class="stage" id="stage" data-view="3d">
       <canvas id="glCanvas"></canvas>
-      <img id="aiPolishOverlay" class="ai-polish-overlay hidden" alt="" />
-
-      <div id="aiStageBadge" class="ai-stage-badge hidden" aria-live="polite">
-        <span class="ai-spinner" aria-hidden="true"></span>
-        <span id="aiStageBadgeText"></span>
-        <button type="button" id="aiStageCancelBtn" class="ai-badge-btn ai-badge-cancel hidden">Cancel</button>
-        <button type="button" id="aiStageCompareBtn" class="ai-badge-btn hidden" title="Hold to compare with live 3D">Compare</button>
-        <button type="button" id="aiStageExitBtn" class="ai-badge-exit hidden">Exit</button>
-      </div>
 
       <div id="recordingPill" class="recording-pill hidden" aria-live="polite">
         <span class="rec-dot" aria-hidden="true"></span>
@@ -443,51 +434,11 @@
             <button type="button" class="seg-btn" data-mood="2">Flash</button>
             <button type="button" class="seg-btn" data-mood="3">Sodium</button>
           </div>
-
-          <div id="aiStudioSection" class="hidden">
-            <div class="panel-sep"></div>
-
-            <div class="group-head">
-              <span>AI STUDIO</span>
-              <span class="group-tag" id="aiEngineTag">NANO BANANA</span>
-            </div>
-
-            <div class="ai-actions-row">
-              <button type="button" class="chip" id="aiWeatherBtn" title="AI reads your poster layout and paints live editable tears, blisters, and creases">
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M8 2l1.6 4.4L14 8l-4.4 1.6L8 14l-1.6-4.4L2 8l4.4-1.6z" />
-                </svg>
-                <span>AI Weather</span>
-              </button>
-              <button type="button" class="chip" id="aiPolishBtn" title="Run documentary wheatpaste polish pass">
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M8 2l1.6 4.4L14 8l-4.4 1.6L8 14l-1.6-4.4L2 8l4.4-1.6z" />
-                </svg>
-                <span>AI Polish</span>
-              </button>
-            </div>
-
-            <div id="aiStatus" class="ai-status hidden" aria-live="polite"></div>
-
-            <div id="aiPolishControls" class="ai-polish-controls hidden">
-              <div class="slider-block">
-                <div class="slider-label">
-                  <span>Polish Mix</span>
-                  <span class="slider-val" id="aiPolishMixVal">100 %</span>
-                </div>
-                <input type="range" id="aiPolishMix" min="0" max="100" step="1" value="100" class="studio-slider" />
-              </div>
-              <div class="ai-actions-row">
-                <button type="button" class="chip" id="aiTypeLockBtn" title="Frequency-split lock keeps uploaded typography crisp">Type Lock</button>
-                <button type="button" class="chip" id="aiClearBtn" title="Hide AI polish overlay">Clear</button>
-              </div>
-            </div>
-          </div>
         </section>
       </div>
     </aside>
   </main>
 
-  <script type="module" src="app.js?v=45"></script>
+  <script type="module" src="app.js?v=46"></script>
 </body>
 </html>

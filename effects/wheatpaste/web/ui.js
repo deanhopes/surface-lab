@@ -38,7 +38,6 @@ const SLIDER_SPECS = [
   { id: "ageing", valId: "ageingVal", key: "ageing", unit: "%", scale: 0.01, decimals: 0 },
   { id: "tearBevel", valId: "tearBevelVal", key: "tearBevel", unit: "mm", scale: 1, decimals: 2 },
   { id: "brushSize", valId: "brushSizeVal", key: "brushSize", unit: "mm", scale: 1, decimals: 0 },
-  { id: "aiPolishMix", valId: "aiPolishMixVal", key: "aiPolishMix", unit: "%", scale: 0.01, decimals: 0 },
 ];
 
 function isTypingTarget(target) {
@@ -119,8 +118,6 @@ export function initUI(callbacks = {}) {
 
   const studioToasts = document.getElementById("studioToasts");
   const stageModeHud = document.getElementById("stageModeHud");
-  const aiStageBadge = document.getElementById("aiStageBadge");
-  const aiStageExitBtn = document.getElementById("aiStageExitBtn");
 
   const presetRipBtn = document.getElementById("presetRipBtn");
   const clearRipBtn = document.getElementById("clearRipBtn");
@@ -676,19 +673,6 @@ export function initUI(callbacks = {}) {
       if (exportOpen || guideOpen) {
         e.preventDefault();
         closeGuideAndMenus();
-        return;
-      }
-      const aiBusy = aiStageBadge?.classList.contains("is-busy");
-      const aiOverlayActive = aiStageExitBtn && !aiStageExitBtn.classList.contains("hidden");
-      if (aiBusy) {
-        e.preventDefault();
-        cb.onCancelAI?.();
-        return;
-      }
-      if (aiOverlayActive) {
-        e.preventDefault();
-        cb.onCancelAI?.();
-        aiStageExitBtn.click();
         return;
       }
       if (state.chromeHidden) {

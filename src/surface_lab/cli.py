@@ -152,9 +152,6 @@ def _add_bond_knobs(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--ink-bleed", type=float, default=0.65)
 
 
-MAX_STUDIO_POST_BYTES = 25_000_000
-
-
 class _NoCacheHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self) -> None:
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
@@ -166,145 +163,11 @@ class _NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             return
 
-    def _send_json(self, code: int, payload: dict[str, object]) -> None:
-        body = json.dumps(payload).encode("utf-8")
-        try:
-            self.send_response(code)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-        except (BrokenPipeError, ConnectionResetError):
-            return
-
     def do_GET(self) -> None:
-        from surface_lab.studio_ai import get_ai_status
-
-        if self.path.split("?", 1)[0] == "/api/ai-status":
-            self._send_json(200, get_ai_status())
-            return
         try:
             super().do_GET()
         except (BrokenPipeError, ConnectionResetError):
             return
-
-    def do_POST(self) -> None:
-        from surface_lab.studio_ai import (
-            AiError,
-            plan_ai_weathering,
-            run_ai_polish,
-            synthesise_pbr_surface,
-        )
-
-        path = self.path.split("?", 1)[0]
-        if path not in {"/api/ai-surface", "/api/ai-polish", "/api/ai-weather"}:
-            self._send_json(
-                404,
-                {
-                    "error": f"Unknown endpoint: {path}",
-                    "code": "INVALID_INPUT",
-                    "hint": "Use /api/ai-surface, /api/ai-polish, or /api/ai-weather.",
-                },
-            )
-            return
-
-        raw_length = self.headers.get("Content-Length", "0")
-        try:
-            length = int(raw_length)
-        except ValueError:
-            self._send_json(
-                400,
-                {
-                    "error": f"Invalid Content-Length: {raw_length!r}",
-                    "code": "INVALID_INPUT",
-                    "hint": "Send a valid integer Content-Length header.",
-                },
-            )
-            return
-
-        if length < 0:
-            self._send_json(
-                400,
-                {
-                    "error": "Negative Content-Length is not allowed",
-                    "code": "INVALID_INPUT",
-                    "hint": "Send a non-negative Content-Length header.",
-                },
-            )
-            return
-
-        if length > MAX_STUDIO_POST_BYTES:
-            self._send_json(
-                413,
-                {
-                    "error": f"Payload too large ({length} bytes; max {MAX_STUDIO_POST_BYTES})",
-                    "code": "INVALID_INPUT",
-                    "hint": "Keep request payloads below 25 MB.",
-                },
-            )
-            return
-
-        try:
-            raw = self.rfile.read(length) if length > 0 else b"{}"
-        except (BrokenPipeError, ConnectionResetError):
-            return
-
-        try:
-            data = json.loads(raw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            self._send_json(
-                400,
-                {
-                    "error": f"Invalid JSON payload: {exc}",
-                    "code": "INVALID_INPUT",
-                    "hint": "Send a UTF-8 encoded JSON object.",
-                },
-            )
-            return
-
-        if not isinstance(data, dict):
-            self._send_json(
-                400,
-                {
-                    "error": "JSON payload must be an object",
-                    "code": "INVALID_INPUT",
-                    "hint": "Send a JSON object payload (e.g. {}).",
-                },
-            )
-            return
-
-        web_dir = Path(self.directory)
-        try:
-            if path == "/api/ai-surface":
-                result = synthesise_pbr_surface(web_dir, data)
-            elif path == "/api/ai-weather":
-                result = plan_ai_weathering(web_dir, data)
-            else:
-                result = run_ai_polish(web_dir, data)
-            self._send_json(200, result)
-        except AiError as exc:
-            self._send_json(
-                exc.status_code,
-                {"error": str(exc), "code": exc.code, "hint": exc.hint},
-            )
-        except ValueError as exc:
-            self._send_json(
-                400,
-                {
-                    "error": str(exc),
-                    "code": "INVALID_INPUT",
-                    "hint": "Check the request parameters and try again.",
-                },
-            )
-        except Exception as exc:
-            self._send_json(
-                500,
-                {
-                    "error": str(exc),
-                    "code": "AI_FAILED",
-                    "hint": "Check server logs and try again.",
-                },
-            )
 
 
 def main(argv: list[str] | None = None) -> None:
