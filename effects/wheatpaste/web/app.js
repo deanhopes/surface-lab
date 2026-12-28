@@ -613,6 +613,14 @@ function uploadImageToSlot(url, slot, onAspect) {
         resolve();
         return;
       }
+      if (
+        img.naturalWidth > MAX_IMAGE_EDGE ||
+        img.naturalHeight > MAX_IMAGE_EDGE ||
+        img.naturalWidth * img.naturalHeight > MAX_IMAGE_PIXELS
+      ) {
+        reject(new Error("Image dimensions exceed maximum allowed size"));
+        return;
+      }
       if (offscreenCtx) {
         offscreenCtx.clearRect(0, 0, ART_WIDTH, ART_HEIGHT);
         offscreenCtx.drawImage(img, 0, 0, ART_WIDTH, ART_HEIGHT);
@@ -849,11 +857,29 @@ function hasDroppedFiles(dt) {
   return Boolean(dt?.types && Array.from(dt.types).includes("Files"));
 }
 
+const SUPPORTED_IMAGE_MIME_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "image/avif",
+  "image/bmp",
+]);
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+const MAX_IMAGE_EDGE = 16384;
+const MAX_IMAGE_PIXELS = 64_000_000;
+
 function isSupportedImageFile(file) {
   if (!file) return false;
-  return Boolean(
-    file.type?.startsWith("image/") || /\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(file.name || ""),
-  );
+  const mime = (file.type || "").toLowerCase();
+  const name = (file.name || "").toLowerCase();
+  if (mime === "image/svg+xml" || /\.svgz?$/i.test(name)) return false;
+  if (mime) return SUPPORTED_IMAGE_MIME_TYPES.has(mime);
+  return /\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(name);
+}
+
+function isUploadWithinSizeLimit(file) {
+  return typeof file?.size === "number" && file.size <= MAX_UPLOAD_BYTES;
 }
 
 function getDroppedImageFile(dt) {
@@ -897,6 +923,10 @@ function replaceLayerWithFile(layer, file) {
   if (!layer || !file) return;
   if (!isSupportedImageFile(file)) {
     ui?.toast("Unsupported file type — drop PNG, JPG, WebP, GIF, or AVIF", { type: "warn" });
+    return;
+  }
+  if (!isUploadWithinSizeLimit(file)) {
+    ui?.toast("File too large — maximum 50 MB", { type: "warn" });
     return;
   }
   const beforeSnap = captureSnapshot();
@@ -1228,6 +1258,10 @@ if (stageEl) {
       return;
     }
     if (e.shiftKey) {
+      if (!isUploadWithinSizeLimit(file)) {
+        ui?.toast("File too large — maximum 50 MB", { type: "warn" });
+        return;
+      }
       if (state.layers.length >= MAX_LAYERS) {
         ui?.toast(`Maximum of ${MAX_LAYERS} layers reached`, { type: "warn" });
         return;

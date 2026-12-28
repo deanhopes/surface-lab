@@ -9,3 +9,5 @@ __pycache__/
 effects/wheatpaste/web/assets/ai_cache/
 effects/wheatpaste/web/assets/surfaces/ai_*/
 .vercel
+.env
+.env.*

@@ -1,0 +1,15 @@
+.git
+.venv
+.pytest_cache
+.ruff_cache
+out
+src
+tests
+effects/*/refs
+effects/wheatpaste/web/assets/ai_cache
+effects/wheatpaste/web/assets/surfaces/ai_*
+*.pyc
+__pycache__
+.DS_Store
+.env
+.env.*

@@ -4,6 +4,8 @@ import argparse
 import functools
 import http.server
 import json
+import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -157,6 +159,10 @@ class _NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
         super().end_headers()
 
+    def list_directory(self, path: str | os.PathLike[str]) -> None:
+        self.send_error(403, "Directory listing disabled")
+        return None
+
     def copyfile(self, source: Any, outputfile: Any) -> None:
         try:
             super().copyfile(source, outputfile)
@@ -204,9 +210,12 @@ def main(argv: list[str] | None = None) -> None:
 
     args = parser.parse_args(argv)
     if args.command == "studio":
+        if not re.fullmatch(r"[a-z0-9_-]+", args.effect):
+            raise ValueError(f"Invalid effect name: {args.effect!r}")
         root_dir = Path(__file__).resolve().parents[2]
-        web_dir = root_dir / "effects" / args.effect / "web"
-        if not web_dir.is_dir():
+        effects_dir = (root_dir / "effects").resolve()
+        web_dir = (effects_dir / args.effect / "web").resolve()
+        if not web_dir.is_relative_to(effects_dir) or not web_dir.is_dir():
             raise FileNotFoundError(f"Effect web directory not found: {web_dir}")
 
         handler = functools.partial(_NoCacheHandler, directory=str(web_dir))
