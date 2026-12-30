@@ -1,15 +1,15 @@
-"""Thin stdio MCP server exposing the 10-knob AI-first surface-lab engine."""
+"""Thin stdio MCP server exposing the 10-knob AI-first fly-paste engine."""
 
 import json
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-from surface_lab.cli import _load_maps_for_apply, _run_apply, save_maps
-from surface_lab.surface_ingest import extract_surface_maps, generate_ai_surface
-from surface_lab.types import CompositeParams, IngestParams, SurfacePromptParams
+from fly_paste.cli import _load_maps_for_apply, _run_apply, save_maps
+from fly_paste.surface_ingest import extract_surface_maps, generate_ai_surface
+from fly_paste.types import CompositeParams, IngestParams, SurfacePromptParams
 
-mcp = FastMCP("surface-lab")
+mcp = FastMCP("fly-paste")
 
 
 @mcp.tool()

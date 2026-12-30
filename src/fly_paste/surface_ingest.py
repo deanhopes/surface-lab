@@ -8,7 +8,7 @@ from numpy.typing import NDArray
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
-from surface_lab.types import IngestParams, SurfaceMaps, SurfacePromptParams
+from fly_paste.types import IngestParams, SurfaceMaps, SurfacePromptParams
 
 _PAPER_STOCK_MAP = {
     "80gsm_newsprint": "80gsm thin lightweight uncoated off-white newsprint bond paper pulp",

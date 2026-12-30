@@ -33,7 +33,7 @@ const gl = canvas.getContext("webgl2", {
   preserveDrawingBuffer: false,
   powerPreference: "high-performance",
 });
-if (!gl) throw new Error("WebGL2 is required for Surface Lab Studio.");
+if (!gl) throw new Error("WebGL2 is required for Fly Paste Studio.");
 
 function compile(type, src) {
   const s = gl.createShader(type);
@@ -1958,11 +1958,11 @@ const ui = initUI({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "surface-lab-clip.webm";
+      a.download = "fly-paste-clip.webm";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       ui.setRecordingState(false, 0);
-      ui.toast("Saved surface-lab-clip.webm", { type: "success" });
+      ui.toast("Saved fly-paste-clip.webm", { type: "success" });
     };
     recording.onerror = () => {
       stopRecordingCleanly();
