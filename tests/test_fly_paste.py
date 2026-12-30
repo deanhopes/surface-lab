@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from surface_lab.compositor import apply_surface, make_test_poster
-from surface_lab.psd_writer import (
+from fly_paste.compositor import apply_surface, make_test_poster
+from fly_paste.psd_writer import (
     COLOR_MODE_GRAYSCALE,
     COLOR_MODE_RGB,
     read_psd_header,
@@ -14,12 +14,12 @@ from surface_lab.psd_writer import (
     write_psd_rgb8,
     write_psd_rgb16,
 )
-from surface_lab.surface_ingest import (
+from fly_paste.surface_ingest import (
     build_surface_prompt,
     extract_surface_maps,
     make_toroidal_seamless,
 )
-from surface_lab.types import CompositeParams, IngestParams, SurfacePromptParams
+from fly_paste.types import CompositeParams, IngestParams, SurfacePromptParams
 
 
 def _write_fixture_photo(path: Path, size: int = 256) -> Path:

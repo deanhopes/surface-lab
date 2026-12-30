@@ -1,4 +1,4 @@
-"""CLI entry point for surface-lab (10 knobs across ingest, apply, and gate1)."""
+"""CLI entry point for fly-paste (10 knobs across ingest, apply, and gate1)."""
 
 import argparse
 import functools
@@ -13,16 +13,16 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
-from surface_lab.compositor import (
+from fly_paste.compositor import (
     apply_surface,
     make_test_poster,
     save_before_after,
     save_macro_crop,
     save_tile_2x2_check,
 )
-from surface_lab.psd_writer import write_psd_gray16, write_psd_rgb8, write_psd_rgb16
-from surface_lab.surface_ingest import extract_surface_maps, generate_ai_surface
-from surface_lab.types import CompositeParams, IngestParams, SurfaceMaps, SurfacePromptParams
+from fly_paste.psd_writer import write_psd_gray16, write_psd_rgb8, write_psd_rgb16
+from fly_paste.surface_ingest import extract_surface_maps, generate_ai_surface
+from fly_paste.types import CompositeParams, IngestParams, SurfaceMaps, SurfacePromptParams
 
 
 def save_maps(maps: SurfaceMaps, out_dir: Path, source_path: str) -> dict[str, str]:
@@ -178,7 +178,7 @@ class _NoCacheHandler(http.server.SimpleHTTPRequestHandler):
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        prog="surface-lab", description="AI-first print surface engine"
+        prog="fly-paste", description="AI-first print surface engine"
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -221,7 +221,7 @@ def main(argv: list[str] | None = None) -> None:
         handler = functools.partial(_NoCacheHandler, directory=str(web_dir))
         with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler) as httpd:
             print(
-                f"Surface Lab ({args.effect}) live at http://localhost:{args.port}",
+                f"Fly Paste ({args.effect}) live at http://localhost:{args.port}",
                 flush=True,
             )
             httpd.serve_forever()

@@ -7,7 +7,7 @@ from numpy.typing import NDArray
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter, map_coordinates
 
-from surface_lab.types import CompositeParams, SurfaceMaps
+from fly_paste.types import CompositeParams, SurfaceMaps
 
 _FONT_CANDIDATES = (
     "/System/Library/Fonts/HelveticaNeue.ttc",
@@ -56,7 +56,7 @@ def make_test_poster(size: int = 2048) -> Image.Image:
     draw.line([(margin, margin), (size - margin, margin)], fill=black, width=max(2, size // 512))
     draw.text(
         (margin, margin + int(size * 0.016)),
-        "SURFACE LAB  /  EDITION 01",
+        "FLY PASTE  /  EDITION 01",
         fill=black,
         font=font_micro,
     )
